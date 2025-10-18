@@ -6,6 +6,8 @@ import { uploadOnCloudinary } from '../utils/cloudinary.js'
 import { apiResponse } from "../utils/ApiResponse.js";
 import { access, accessSync } from "fs";
 import jwt from 'jsonwebtoken'
+import { mongo } from "mongoose";
+import mongoose from "mongoose";
 
 const deleteImageonCloudinary = asyncHandler(async (imagepath)=>{
         //to  be implemented
@@ -366,6 +368,64 @@ const getChannelDetails= asyncHandler(async (req,res)=>{
     .json(new apiResponse(200,channel[0],"Channel Details fetched Successfully"))
 })
 
+const getWatchHistory = asyncHandler(async (req,res)=>{
+    const user = await User.aggregate(
+        [
+            {
+                $match:{
+                    _id:mongoose.Types.ObjectId(req.user._id)
+                }
+            },
+            {
+                $lookup:{
+                    from : "videos",
+                    localField:"watchHistory",
+                    foreignField:"_id",
+                    as:"wathcHistory",
+                    pipeline:
+                    [
+                        {
+                            $lookup:{
+                                from :"users",
+                                localField:"owner",
+                                foreignField:"_id",
+                                as:"wathcHistory",
+                                pipeline:[
+                                    {
+                                        $project:{
+                                            username:1,
+                                            avatar:1,
+                                            fullname:1
+                                        }
+                                    }
+                                ]
+                            }
+                        
+                        },
+                        {
+                            $addFields:{
+                                owner:{
+                                    $first:"$owner"
+                                }
+                            }
+                        }
+                    ]
+
+                },
+                
+            }
+            
+        ]
+    )
+
+    return res
+    .status(200)
+    .json(
+        new apiResponse(200,user[0].watchHistory,
+            "watch History Fetched Successfully"
+        )
+    )
+})
 
 export { userRegister, userLogin, userLogout ,refreshAccessToken 
     ,updateCurrentPassword
@@ -373,5 +433,6 @@ export { userRegister, userLogin, userLogout ,refreshAccessToken
     ,updateAccountDetails,
     updateAvatar,
     updatecoverImage,
-    getChannelDetails
+    getChannelDetails,
+    getWatchHistory
 }
