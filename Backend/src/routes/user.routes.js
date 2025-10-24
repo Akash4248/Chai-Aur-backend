@@ -1,5 +1,5 @@
 import { Router } from "express";
-import {userRegister ,userLogin, userLogout, refreshAccessToken, updateCurrentPassword, getCurrentUser, updateAccountDetails, updateAvatar, updatecoverImage} from "../controllers/user.controller.js";
+import {userRegister ,userLogin, userLogout, refreshAccessToken, updateCurrentPassword, getCurrentUser, updateAccountDetails, updateAvatar, updatecoverImage, getChannelDetails, getWatchHistory} from "../controllers/user.controller.js";
 import { upload } from "../middlewares/multer.middleware.js";
 import { verifyJwt } from "../middlewares/auth.middlewaer.js";
 
@@ -17,10 +17,15 @@ router.post(
 //secured Routes
 router.post('/login',upload.none(),userLogin)
 router.route('/logout').post(verifyJwt,userLogout)
-router.route('/refresh-token',refreshAccessToken)
-router.route('/reset-password',verifyJwt,updateCurrentPassword)
-router.route('/get-current-user',verifyJwt,getCurrentUser)
-router.route('/updateAccount-details', verifyJwt ,updateAccountDetails)
-router.route('/updateAvatar',verifyJwt,upload.single({name:"avatar",maxCount:1}),updateAvatar)
-router.route('/updateCoveImage',verifyJwt,upload.single({name:"coverImage",maxCount:1}),updatecoverImage)
+router.post('/refresh-token',refreshAccessToken)
+router.patch('/reset-password',verifyJwt,updateCurrentPassword)
+router.get('/get-current-user',verifyJwt,getCurrentUser)
+router.patch('/updateAccount-details', verifyJwt ,updateAccountDetails)
+router.patch('/updateAvatar',verifyJwt,upload.single("avatar"),updateAvatar)
+router.patch('/updateCoveImage',verifyJwt,upload.single("coverImage"),updatecoverImage)
+router.param("/c/:username",verifyJwt,getChannelDetails)
+router.get("/watch-history",verifyJwt,getWatchHistory)
+
+
+
 export default router;
