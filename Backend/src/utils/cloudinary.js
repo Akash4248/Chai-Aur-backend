@@ -1,5 +1,6 @@
 import { v2 as cloudinary } from 'cloudinary'
 import fs from 'fs'
+import { apierror } from './ApiError';
 cloudinary.config({
         cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
         api_key: process.env.CLOUDINARY_API_KEY,
@@ -23,5 +24,22 @@ const uploadOnCloudinary = async function (localFilePath) {
 
         }
 }
+const deleteImageonCloudinary = asyncHandler(async (public_id)=>{
+        //to  be implemented
+        try {
+                if(!public_id) throw new apierror(400,"public_id is not defined unable to delete!")
+                const deletedres= cloudinary.v2.uploader.destroy(public_id, {
+        resource_type:'auto'
+                
+                })
 
-export {uploadOnCloudinary}
+
+
+        } catch (error) {
+                throw new apierror(400,error)
+                
+        }
+        
+})
+
+export {uploadOnCloudinary , deleteImageonCloudinary}

@@ -2,16 +2,13 @@ import { asyncHandler } from "../utils/asyncHandler.js"
 import { apierror } from '../utils/ApiError.js';
 import fs from 'fs'
 import { User } from '../models/user.model.js'
-import { uploadOnCloudinary } from '../utils/cloudinary.js'
+import { uploadOnCloudinary,deleteImageonCloudinary } from '../utils/cloudinary.js'
 import { apiResponse } from "../utils/ApiResponse.js";
 import { access, accessSync } from "fs";
 import jwt from 'jsonwebtoken'
-import { mongo } from "mongoose";
 import mongoose from "mongoose";
 
-const deleteImageonCloudinary = asyncHandler(async (imagepath)=>{
-        //to  be implemented
-})
+
 
 const generateAccesstokenAndRefreshToken=asyncHandler(
    async  (userId)=>{
@@ -98,7 +95,6 @@ const userRegister = asyncHandler(
 
     }
 )
-
 
 const userLogin = asyncHandler(
     async (req, res, next) => {
