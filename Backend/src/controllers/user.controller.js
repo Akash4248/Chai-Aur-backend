@@ -2,7 +2,7 @@ import { asyncHandler } from "../utils/asyncHandler.js"
 import { apierror } from '../utils/ApiError.js';
 import fs from 'fs'
 import { User } from '../models/user.model.js'
-import { uploadOnCloudinary,deleteImageonCloudinary } from '../utils/cloudinary.js'
+import { uploadOnCloudinary } from '../utils/cloudinary.js'
 import { apiResponse } from "../utils/ApiResponse.js";
 import { access, accessSync } from "fs";
 import jwt from 'jsonwebtoken'
@@ -10,12 +10,12 @@ import mongoose from "mongoose";
 
 
 
-const generateAccesstokenAndRefreshToken=asyncHandler(
+const generateAccesstokenAndRefreshToken=
    async  (userId)=>{
         try {
             const user=await User.findById(userId)
-            const accessToken=User.generateAccessToken();
-            const refreshToken =User.generateRefershToken();
+            const accessToken=await user.generateAccessToken();
+            const refreshToken =await user.generateRefershToken();
             user.refreshToken=refreshToken;
 
             await user.save({validateBeforeSave:false})
@@ -24,7 +24,7 @@ const generateAccesstokenAndRefreshToken=asyncHandler(
             throw new apierror(500,'Generating Access Token or refreshToken failed!')
         }
     }
-)
+
 const userRegister = asyncHandler(
 
     async (req, res, next) => {

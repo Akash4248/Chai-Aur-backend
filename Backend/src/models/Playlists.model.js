@@ -1,29 +1,33 @@
-import mongoose, { mongo }  from "mongoose";
-import mongooseAggregatepaginate from 'mongoose-aggregate-paginate-v2'
+import mongoose from "mongoose";
 
-const playlListSchema = mongoose.Schema({
-   name:{
-    type:String,
-    required:true
-   },
-   description:{
-    type:String,
-    required:true
-   },
-   videos:[
+const playlistSchema = new mongoose.Schema(
     {
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"Video"
-    }
-   ],
-   owner:{
-    type:mongoose.Schema.Types.ObjectId,
-    ref:"User"
-   }
-},
-{
-    timestamps:true
-})
+        name: {
+            type: String,
+            required: true,
+            trim: true,
+        },
+        description: {
+            type: String,
+            trim: true,
+        },
+        videos: [
+            {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "Video",
+            },
+        ],
+        owner: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: true,
+        },
+    },
+    {
+        timestamps: true,
+    },
+);
 
+playlistSchema.index({ owner: 1, updatedAt: -1 });
 
-export const Tweets= mongoose.model('Tweets',playlListSchema)
+export const Playlist = mongoose.model("Playlist", playlistSchema);

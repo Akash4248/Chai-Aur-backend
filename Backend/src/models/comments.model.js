@@ -1,23 +1,28 @@
-import mongoose  from "mongoose";
-import mongooseAggregatepaginate from 'mongoose-aggregate-paginate-v2'
+import mongoose from "mongoose";
 
-const commentSchema = mongoose.Schema({
-    owner:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"User"
+const commentSchema = new mongoose.Schema(
+    {
+        owner: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: true,
+        },
+        content: {
+            type: String,
+            required: true,
+            trim: true,
+        },
+        video: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Video",
+            required: true,
+        },
     },
-    content:{
-        type:String,
-        required:true
+    {
+        timestamps: true,
     },
-    video:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"Video"
-    },
-},
-{
-    timestamps:true
-})
+);
 
+commentSchema.index({ video: 1, createdAt: -1 });
 
-export const Tweets= mongoose.model('Tweets',commentSchema)
+export const Comment = mongoose.model("Comment", commentSchema);

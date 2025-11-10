@@ -1,19 +1,21 @@
 import mongoose from "mongoose";
 
-const subscriptionSchema = mongoose.Schema({
-    subsciber: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'User',
+const subscriptionSchema = new mongoose.Schema(
+    {
+        subscriber: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: true,
+        },
+        channel: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: true,
+        },
     },
-    Channel: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'User',
-    }
+    { timestamps: true },
+);
 
-}, { timestamps: true })
+subscriptionSchema.index({ subscriber: 1, channel: 1 }, { unique: true });
 
-
-
-
-
-export const Subscription = mongoose.model('Subscription', subscriptionSchema)
+export const Subscription = mongoose.model("Subscription", subscriptionSchema);
