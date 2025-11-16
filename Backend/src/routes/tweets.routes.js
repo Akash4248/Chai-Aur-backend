@@ -19,3 +19,4 @@ router.delete("/:tweetId", verifyJwt, deleteTweet);
 
 export default router;
 
+

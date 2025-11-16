@@ -126,7 +126,7 @@ const getVideoById = asyncHandler(async (req, res) => {
     if (!mongoose.isValidObjectId(videoId)) {
         throw new apierror(400, "Invalid videoId provided");
     }
-
+    
     const video = await Video.findById(videoId).lean();
     if (!video) {
         throw new apierror(404, "Video not found");

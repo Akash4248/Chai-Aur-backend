@@ -17,3 +17,4 @@ router.post("/toggle/:channelId", verifyJwt, toggleSubscription);
 
 export default router;
 
+

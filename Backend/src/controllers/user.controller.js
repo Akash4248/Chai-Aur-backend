@@ -118,8 +118,8 @@ const userLogin = asyncHandler(
         const passwordCorrect = await userExists.ispasswordCorrect(password)
         if (!passwordCorrect) throw new apierror(400, 'password is Incorrect!')
 
-        const {accessToken,refreshToken}= generateAccesstokenAndRefreshToken(userExists._id)
-
+        const {accessToken,refreshToken}=await generateAccesstokenAndRefreshToken(userExists._id)
+             console.log(accessToken,"\n",refreshToken)
 
         const options = {
             httpOnly: true,

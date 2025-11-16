@@ -17,3 +17,4 @@ router.get("/videos", verifyJwt, getLikedVideos);
 
 export default router;
 
+
