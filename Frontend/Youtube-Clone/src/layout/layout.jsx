@@ -1,11 +1,15 @@
 import React from 'react'
 import {Outlet} from 'react-router'
-function layout() {
+import Header from '../components/Header'
+import Sidebar from '../components/Sidebar'
+function Layout() {
   return (
     <>
-    <div>Header</div>
+    <div>
+      <Header/>
+    </div>
     <div> 
-        <div>Side Bar</div>
+      <Sidebar/>
    <Outlet/>
         
     </div>
@@ -14,4 +18,4 @@ function layout() {
   )
 }
 
-export default layout
+export default Layout

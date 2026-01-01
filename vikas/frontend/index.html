@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Chat Interface</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <img src="C:\Users\akash\Downloads\WhatsApp Image 2025-11-12 at 14.01.18_1131947d.jpg" alt="Logo" id="logo-img" class="logo-img">
+                    <h1 class="app-name" id="app-name">Chat App</h1>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" id="search-input" class="search-input" placeholder="Search chats...">
+                </div>
+
+                <!-- Chat History -->
+                <div class="chat-history-container">
+                    <div class="chat-history-header">
+                        <h2 id="chat-history-title">Chat History</h2>
+                    </div>
+                    <ul class="chat-history-list" id="chat-history-list">
+                        <!-- Chat items will be dynamically added here -->
+                    </ul>
+                </div>
+
+                <!-- Settings and Theme Toggle -->
+                <div class="sidebar-footer">
+                    <button class="settings-btn" id="settings-btn" title="Settings">
+                        <span class="settings-icon">⚙️</span>
+                        <span id="settings-text">Settings</span>
+                    </button>
+                    <div class="theme-toggle-container">
+                        <span id="theme-label">Dark Mode</span>
+                        <label class="theme-toggle">
+                            <input type="checkbox" id="theme-toggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-content">
+            <div class="chat-container" id="chat-container">
+                <!-- Welcome Message -->
+                <div class="welcome-message" id="welcome-message">
+                    <div class="welcome-content">
+                        <h2 id="welcome-title">Welcome!</h2>
+                        <p id="welcome-text">Start a conversation by typing a message below.</p>
+                    </div>
+                </div>
+
+                <!-- Chat Messages -->
+                <div class="messages-container" id="messages-container" style="display: none;">
+                    <!-- Messages will be dynamically added here -->
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <input 
+                        type="file" 
+                        id="pdf-upload" 
+                        class="pdf-upload-input" 
+                        accept=".pdf"
+                        style="display: none;"
+                    >
+                    <button id="upload-btn" class="upload-btn" title="Upload PDF">
+                        <span class="upload-icon">📄</span>
+                    </button>
+                    <textarea 
+                        id="chat-input" 
+                        class="chat-input" 
+                        placeholder="Type your message or upload a PDF..."
+                        rows="1"
+                    ></textarea>
+                    <button id="send-btn" class="send-btn" title="Send message">
+                        <span class="send-icon">➤</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Settings Modal -->
+        <div class="modal" id="settings-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="settings-modal-title">Settings</h2>
+                    <button class="close-btn" id="close-settings">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p id="settings-info">Configure your chat preferences here.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
